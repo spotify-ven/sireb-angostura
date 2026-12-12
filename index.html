@@ -643,6 +643,7 @@
       padding: 12px 14px;
       text-align: left;
       border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
     }
 
     th {
@@ -651,6 +652,16 @@
       font-weight: 600;
       text-transform: uppercase;
       font-size: 11.5px;
+    }
+
+    .territory-cell {
+      font-size: 12px;
+      color: #4b5563;
+      line-height: 1.35;
+    }
+
+    .territory-cell strong {
+      color: #111827;
     }
 
     .badge {
@@ -694,6 +705,7 @@
       justify-content: center;
       padding: 16px;
       z-index: 500;
+      overflow-y: auto;
     }
 
     .modal-backdrop.open {
@@ -703,17 +715,19 @@
     .modal-box {
       background: #ffffff;
       width: 100%;
-      max-width: 460px;
+      max-width: 620px;
       border-radius: 8px;
       padding: 22px 24px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      max-height: 92vh;
+      overflow-y: auto;
     }
 
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid #e5e7eb;
     }
@@ -726,8 +740,25 @@
       color: #6b7280;
     }
 
+    .modal-section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #b91c1c;
+      letter-spacing: 0.4px;
+      margin: 12px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+
+    .modal-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
     .modal-field {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .modal-field label {
@@ -745,24 +776,31 @@
       padding: 0 10px;
       border: 1px solid #d1d5db;
       border-radius: 5px;
-      font-size: 13.5px;
+      font-size: 13px;
+      background-color: #ffffff;
     }
 
-    .modal-utm-summary {
-      font-size: 12px;
-      color: #4b5563;
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 5px;
-      padding: 8px 10px;
-      margin-bottom: 12px;
+    .modal-field input[readonly] {
+      background-color: #f3f4f6;
+      color: #1f2937;
+      font-weight: 500;
+      cursor: default;
+    }
+
+    .auto-hint {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 3px;
+      display: block;
     }
 
     .modal-footer {
       display: flex;
       justify-content: flex-end;
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #e5e7eb;
     }
 
     @media (max-width: 1100px) {
@@ -774,7 +812,7 @@
       .login-topbar { padding: 0 20px; }
       .login-card { padding: 28px 22px 32px; }
       .sidebar { position: fixed; top: 0; bottom: 0; left: 0; }
-      .filter-grid-top, .filter-grid-bottom, .stats-grid { grid-template-columns: 1fr; }
+      .filter-grid-top, .filter-grid-bottom, .stats-grid, .modal-grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1005,8 +1043,6 @@
               <select id="selEstado" class="filter-select">
                 <option value="">Seleccione...</option>
                 <option value="BOLIVAR">BOLÍVAR</option>
-                <option value="MIRANDA">MIRANDA</option>
-                <option value="DISTRITO CAPITAL">DISTRITO CAPITAL</option>
               </select>
             </div>
 
@@ -1027,11 +1063,9 @@
 
           <div class="filter-grid-bottom">
             <div class="filter-group">
-              <label for="selComuna">Comuna/Circuito Comunal</label>
-              <select id="selComuna" class="filter-select">
+              <label for="selComunidad">Comunidad</label>
+              <select id="selComunidad" class="filter-select">
                 <option value="">Seleccione...</option>
-                <option value="CIRCUITO 1">CIRCUITO COMUNAL ANGOSTURA</option>
-                <option value="CIRCUITO 2">COMUNA SOCIALISTA ORINOCO</option>
               </select>
             </div>
 
@@ -1039,19 +1073,13 @@
               <label for="selUbch">UBCH</label>
               <select id="selUbch" class="filter-select">
                 <option value="">Seleccione...</option>
-                <option value="UBCH 01">E.B. ESTADO MÉRIDA</option>
-                <option value="UBCH 02">U.E. TOMÁS DE HERES</option>
-                <option value="UBCH 03">LICEO FERNANDO PEÑALVER</option>
               </select>
             </div>
 
             <div class="filter-group">
-              <label for="selComunidad">Comunidad</label>
-              <select id="selComunidad" class="filter-select">
+              <label for="selConsejoComunal">Consejo Comunal / Comuna</label>
+              <select id="selConsejoComunal" class="filter-select">
                 <option value="">Seleccione...</option>
-                <option value="COMUNIDAD A">SECTOR CENTRO</option>
-                <option value="COMUNIDAD B">BARRIO PERÚ VIEJO</option>
-                <option value="COMUNIDAD C">VISTA HERMOSA</option>
               </select>
             </div>
 
@@ -1059,9 +1087,6 @@
               <label for="selCalle">Calle</label>
               <select id="selCalle" class="filter-select">
                 <option value="">Seleccione...</option>
-                <option value="CALLE 1">CALLE PRINCIPAL</option>
-                <option value="CALLE 2">CALLE BOLÍVAR</option>
-                <option value="CALLE 3">CALLE SUCRE</option>
               </select>
             </div>
           </div>
@@ -1071,7 +1096,7 @@
           <div class="stat-card">
             <div class="stat-info">
               <span class="stat-label">UBCH</span>
-              <span id="countUbch" class="stat-value">3</span>
+              <span id="countUbch" class="stat-value">0</span>
             </div>
             <div class="stat-icon-box icon-dark">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15 11V5l-3-3-3 3v2H3v14h18V11h-6zm-8 8H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V9h2v2zm6 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm6 12h-2v-2h2v2zm0-4h-2v-2h2v2z"/></svg>
@@ -1081,7 +1106,7 @@
           <div class="stat-card accent-red">
             <div class="stat-info">
               <span class="stat-label">CCBI</span>
-              <span id="countCcbi" class="stat-value">3</span>
+              <span id="countCcbi" class="stat-value">0</span>
             </div>
             <div class="stat-icon-box icon-red">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15 11V5l-3-3-3 3v2H3v14h18V11h-6zm-8 8H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V9h2v2zm6 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm6 12h-2v-2h2v2zm0-4h-2v-2h2v2z"/></svg>
@@ -1091,7 +1116,7 @@
           <div class="stat-card accent-red">
             <div class="stat-info">
               <span class="stat-label">CBBI</span>
-              <span id="countCbbi" class="stat-value">7</span>
+              <span id="countCbbi" class="stat-value">0</span>
             </div>
             <div class="stat-icon-box icon-red">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15 11V5l-3-3-3 3v2H3v14h18V11h-6zm-8 8H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V9h2v2zm6 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm6 12h-2v-2h2v2zm0-4h-2v-2h2v2z"/></svg>
@@ -1132,13 +1157,14 @@
                 <th>Nombre y Apellido</th>
                 <th>Estructura</th>
                 <th>Responsabilidad</th>
+                <th>Territorio (Parroquia / Comunidad / Calle / UBCH)</th>
                 <th>Teléfono</th>
                 <th>Estado</th>
                 <th>Acción</th>
               </tr>
             </thead>
             <tbody id="militantesTableBody">
-              <tr><td colspan="7" style="text-align:center; color:#6b7280; padding:20px;">Cargando registros desde Firebase...</td></tr>
+              <tr><td colspan="8" style="text-align:center; color:#6b7280; padding:20px;">Cargando registros desde Firebase...</td></tr>
             </tbody>
           </table>
         </section>
@@ -1154,31 +1180,81 @@
         <button id="closeModalBtn" class="modal-close" type="button">&times;</button>
       </div>
       <div id="modalAlertBox" class="alert-msg" role="alert"></div>
-      <div id="modalUtmSummary" class="modal-utm-summary"></div>
+
       <form id="militanteForm">
-        <div class="modal-field">
-          <label for="milCedula">Cédula (sin puntos)</label>
-          <input type="text" id="milCedula" inputmode="numeric" required placeholder="Ej: 28456123">
+        <div class="modal-section-title">1. Ubicación Territorial (UTM)</div>
+
+        <div class="modal-grid-2">
+          <div class="modal-field">
+            <label for="milParroquia">Parroquia</label>
+            <select id="milParroquia" required>
+              <option value="">Seleccione parroquia...</option>
+            </select>
+          </div>
+
+          <div class="modal-field">
+            <label for="milComunidad">Comunidad</label>
+            <select id="milComunidad" required>
+              <option value="">Seleccione parroquia primero...</option>
+            </select>
+          </div>
         </div>
+
+        <div class="modal-grid-2">
+          <div class="modal-field">
+            <label for="milUbchDisplay">UBCH Asignada (automático)</label>
+            <input type="text" id="milUbchDisplay" readonly placeholder="Se asigna al elegir comunidad">
+            <span id="milUbchCodigoHint" class="auto-hint"></span>
+          </div>
+
+          <div class="modal-field">
+            <label for="milConsejoComunal">Consejo Comunal Asignado (automático)</label>
+            <input type="text" id="milConsejoComunal" readonly placeholder="Se asigna al elegir comunidad">
+            <span id="milComunaHint" class="auto-hint"></span>
+          </div>
+        </div>
+
+        <div class="modal-field">
+          <label for="milCalle">Calle</label>
+          <select id="milCalle">
+            <option value="">Seleccione comunidad primero...</option>
+          </select>
+        </div>
+
+        <div class="modal-section-title">2. Datos del Militante Elegido en Asamblea</div>
+
+        <div class="modal-grid-2">
+          <div class="modal-field">
+            <label for="milTipo">Estructura</label>
+            <select id="milTipo" required>
+              <option value="CCBI">CCBI (Comando de Comunidad)</option>
+              <option value="CBBI">CBBI (Comité Bolivariano de Base Integral)</option>
+            </select>
+          </div>
+
+          <div class="modal-field">
+            <label for="milCedula">Cédula (sin puntos)</label>
+            <input type="text" id="milCedula" inputmode="numeric" required placeholder="Ej: 28456123">
+          </div>
+        </div>
+
         <div class="modal-field">
           <label for="milNombre">Nombre y Apellido</label>
           <input type="text" id="milNombre" required placeholder="Ej: CARLOS PEREZ">
         </div>
-        <div class="modal-field">
-          <label for="milTipo">Estructura</label>
-          <select id="milTipo">
-            <option value="CCBI">CCBI</option>
-            <option value="CBBI">CBBI</option>
-          </select>
+
+        <div class="modal-grid-2">
+          <div class="modal-field">
+            <label for="milCargo">Responsabilidad</label>
+            <input type="text" id="milCargo" required placeholder="Ej: VOCERO DE ORGANIZACIÓN">
+          </div>
+
+          <div class="modal-field">
+            <label for="milTelefono">Teléfono (sin guiones)</label>
+            <input type="text" id="milTelefono" inputmode="numeric" required placeholder="Ej: 04141234567">
+          </div>
         </div>
-        <div class="modal-field">
-          <label for="milCargo">Responsabilidad</label>
-          <input type="text" id="milCargo" required placeholder="Ej: VOCERO DE ORGANIZACIÓN">
-        </div>
-        <div class="modal-field">
-          <label for="milTelefono">Teléfono (sin guiones)</label>
-          <input type="text" id="milTelefono" inputmode="numeric" required placeholder="Ej: 04141234567">
-        </div>
+
         <div class="modal-footer">
           <button id="cancelModalBtn" type="button" class="btn btn-red">Cancelar</button>
           <button type="submit" id="btnGuardarMilitante" class="btn btn-blue">Guardar en Firebase</button>
@@ -1225,9 +1301,344 @@
     }
     const db = getFirestore(app);
 
-    // Credenciales por defecto
     const ADMIN_USER = 'admin';
     const ADMIN_PASS = '1234567890';
+
+    // ================= CATÁLOGO TERRITORIAL OFICIAL (EXCEL SIREB) =================
+    const PARROQUIAS_ANGOSTURA = [
+      'AGUA SALADA',
+      'CATEDRAL',
+      'JOSE ANTONIO PAEZ',
+      'LA SABANITA',
+      'MARHUANTA',
+      'ORINOCO',
+      'PANAPANA',
+      'VISTA HERMOSA',
+      'ZEA'
+    ];
+
+    // 211 UBCH oficiales del Municipio Angostura del Orinoco (Estado Bolívar)
+    const UBCH_RAW = [
+      // CATEDRAL (45)
+      ['60301001','ESCUELA ESTADAL TEODORA MENDEZ DE MONTES','CATEDRAL'],
+      ['60301002','ESCUELA ESTADAL BASICA MARIA ANTONIA MEJIAS','CATEDRAL'],
+      ['60301003','JARDIN DE INFANCIA LOS COQUITOS','CATEDRAL'],
+      ['60301004','ESCUELA BASICA BLANCA SOSA DE VARGAS','CATEDRAL'],
+      ['60301005','ESCUELA BASICA ESTADAL RAMON ANTONIO PEREZ','CATEDRAL'],
+      ['60301006','ESCUELA BASICA NACIONAL EL MEREYAL','CATEDRAL'],
+      ['60301007','ESCUELA ESTADAL SIMON BOLIVAR','CATEDRAL'],
+      ['60301008','ESCUELA ESTADAL DIVINO NIÑO','CATEDRAL'],
+      ['60301009','ESCUELA DE MEDICINA DE LA UNIVERSIDAD DE ORIENTE','CATEDRAL'],
+      ['60301010','ESCUELA BASICA JUAN BAUTISTA FARRERAS','CATEDRAL'],
+      ['60301011','ESCUELA BASICA NACIONAL LA LORENA','CATEDRAL'],
+      ['60301012','ESCUELA MUNICIPAL ROMULO GALLEGOS','CATEDRAL'],
+      ['60301014','DESAYUNO INFANTIL SANTA LUCIA','CATEDRAL'],
+      ['60301015','ESCUELA BASICA NACIONAL NUMERO 136 EL ROTARY','CATEDRAL'],
+      ['60301017','ESCUELA BASICA NIÑOS PREGONEROS','CATEDRAL'],
+      ['60301018','CICLO BASICO INDUSTRIAL EL CAMBAO','CATEDRAL'],
+      ['60301019','ESCUELA BASICA HERES','CATEDRAL'],
+      ['60301021','ESCUELA DE MUSICA CARLOS AFANADOR','CATEDRAL'],
+      ['60301022','ESCUELA BASICA ESTADO MERIDA','CATEDRAL'],
+      ['60301023','CICLO DIVERSIFICADO FERNANDO PEÑALVER','CATEDRAL'],
+      ['60301024','ESCUELA JOSE LUIS ARISTIGUETA','CATEDRAL'],
+      ['60301025','COLEGIO DIVINA PASTORA','CATEDRAL'],
+      ['60301026','CICLO BASICO COMUN TOMAS DE HERES','CATEDRAL'],
+      ['60301027','COLEGIO NUESTRA SEÑORA DE LAS NIEVES','CATEDRAL'],
+      ['60301028','LICEO SUCRE','CATEDRAL'],
+      ['60301029','ESCUELA BASICA FELIX MONTES','CATEDRAL'],
+      ['60301030','GRUPO ESCOLAR MANUEL PALACIO FAJARDO','CATEDRAL'],
+      ['60301031','ESCUELA BASICA CAÑAFISTOLA','CATEDRAL'],
+      ['60301034','UNIDAD EDUCATIVA ESTADAL TOMAS DE HERES','CATEDRAL'],
+      ['60301038','UNIVERSIDAD BOLIVARIANA DE VENEZUELA','CATEDRAL'],
+      ['60301039','ESCUELA TECNICA ASISTENCIAL ROBINSONIANA ANGOSTURA','CATEDRAL'],
+      ['60301040','UNIDAD EDUCATIVA ESTADAL BOLIVARIANA BACHILLER NARCISO FRAGACHAN','CATEDRAL'],
+      ['60301041','CENTRO DE EDUCACION INICIAL SIMONCITO GUAYANA','CATEDRAL'],
+      ['60301042','LICEO BOLIVARIANO ERNESTO SIFONTES','CATEDRAL'],
+      ['60301043','CENTRO DE EDUCACION INICIAL LA LLOVIZNA','CATEDRAL'],
+      ['60301044','CENTRO DE EDUCACION INICIAL SIMONCITO RAMON ANTONIO PEREZ','CATEDRAL'],
+      ['60301045','UNIDAD EDUCATIVA ESTADAL SAN JOSE DE LAS MOREAS','CATEDRAL'],
+      ['60301046','ESCUELA BASICA BOLIVAR','CATEDRAL'],
+      ['60301049','CENTRO DE EDUCACION INICIAL DOCTOR CARLOS HERNANDEZ ACOSTA','CATEDRAL'],
+      ['60301050','ESCUELA BASICA ESTADAL BOLIVARIANA ALEJANDRO VARGAS','CATEDRAL'],
+      ['60301051','BASE DE MISIONES SOCIALISTA MANUEL YANEZ','CATEDRAL'],
+      ['60301052','SIMONCITO MIS OVEJITAS','CATEDRAL'],
+      ['60301053','U.E.L. PEDRO RAFAEL BUCARITO','CATEDRAL'],
+      ['60301054','BASE DE MISIONES CONGRESO DE ANGOSTURA','CATEDRAL'],
+      ['60301055','U.E.M. SIMON BOLIVAR','CATEDRAL'],
+      // AGUA SALADA (33)
+      ['60302002','PREESCOLAR ASISTENCIAL JOSE TOMAS RAMOS','AGUA SALADA'],
+      ['60302003','UNIDAD EDUCATIVA LOS PROCERES','AGUA SALADA'],
+      ['60302004','CENTRO DE EDUCACION INICIAL SIMONCITO ANTONIO JOSE DE SUCRE','AGUA SALADA'],
+      ['60302005','PREESCOLAR EL PERU.','AGUA SALADA'],
+      ['60302006','ESCUELA INTEGRAL BOLIVARIANA SAN JONOTE','AGUA SALADA'],
+      ['60302007','ESCUELA NACIONAL BUENA VISTA','AGUA SALADA'],
+      ['60302008','ESCUELA ESTADAL BASICA AGUA SALADA','AGUA SALADA'],
+      ['60302009','ESCUELA INTEGRAL BOLIVARIANA NUMERO 3298 609 LAS FLORES','AGUA SALADA'],
+      ['60302010','KINDER LA PARAGUA','AGUA SALADA'],
+      ['60302011','ESCUELA BASICA NACIONAL LOS PROCERES II','AGUA SALADA'],
+      ['60302012','ESCUELA ESTADAL BASICA VICTOR MONDRAGON','AGUA SALADA'],
+      ['60302013','ESCUELA BASICA SALTO ANGEL','AGUA SALADA'],
+      ['60302014','ESCUELA BASICA NACIONAL EL PERU','AGUA SALADA'],
+      ['60302015','PREESCOLAR SAGRADO CORAZON DE JESUS.','AGUA SALADA'],
+      ['60302016','CENTRO DE EDUCACION INICIAL LOS AZULEJOS','AGUA SALADA'],
+      ['60302017','LICEO BOLIVARIANO MONSEÑOR RAMON IGNACIO LIZARDI','AGUA SALADA'],
+      ['60302018','UNIDAD EDUCATIVA ESTADAL DOCTOR RAUL LEONI','AGUA SALADA'],
+      ['60302019','UNIDAD EDUCATIVA ESTADAL SANTA EDUVIGES','AGUA SALADA'],
+      ['60302021','UNIDAD EDUCATIVA NACIONAL SUCRE','AGUA SALADA'],
+      ['60302022','CENTRO DE EDUCACION INICIAL SIMON RODRIGUEZ','AGUA SALADA'],
+      ['60302023','UNIDAD EDUCATIVA MONSEÑOR CRISANTO MATA COVA FE Y ALEGRIA','AGUA SALADA'],
+      ['60302024','UNIDAD EDUCATIVA INTEGRAL PRIVADO LOS PROCERES','AGUA SALADA'],
+      ['60302025','UNIDAD EDUCATIVA VILLA BOLIVAR','AGUA SALADA'],
+      ['60302036','ESCUELA BASICA ESTADAL SAN JOSE DEL PERU','AGUA SALADA'],
+      ['60302037','UNIDAD EDUCATIVA NACIONAL MANUEL YANEZ','AGUA SALADA'],
+      ['60302038','CENTRO DE EDUCACION INICIAL FRANCIA SALAZAR','AGUA SALADA'],
+      ['60302039','UNIDAD EDUCATIVA BOLIVARIANA ESTADAL LUIS BELTRAN PRIETO FIGUEROA','AGUA SALADA'],
+      ['60302040','CENTRO DE EDUCACION INICIAL MUNDO DE COLORES','AGUA SALADA'],
+      ['60302041','UNIDAD EDUCTIVA COLEGIO PRIVADO ALFA Y OMEGA','AGUA SALADA'],
+      ['60302042','TERRAZAS MONTES DE HOREB','AGUA SALADA'],
+      ['60302044','BASE DE MISION VILLA BOLIVAR 1','AGUA SALADA'],
+      ['60302045','BASE DE MISIONES VILLA BOLIVAR II','AGUA SALADA'],
+      ['60302046','ESCUELA BOLIVARIANA 4 DE FEBRERO','AGUA SALADA'],
+      // LA SABANITA (46)
+      ['60303001','ESCUELA BASICA NACIONAL LAS BEATRICES','LA SABANITA'],
+      ['60303003','CICLO BASICO COMUN CARLOS EMILIANO SALOM','LA SABANITA'],
+      ['60303004','ESCUELA BASICA CARLOS AFANADOR REAL','LA SABANITA'],
+      ['60303005','ESCUELA BASICA CRUZ DEL VALLE RODRIGUEZ','LA SABANITA'],
+      ['60303006','ESCUELA BASICA ROSA LUSINCHI DE CENTENO','LA SABANITA'],
+      ['60303007','ESCUELA BASICA ELSA MONTES DE RIVAS','LA SABANITA'],
+      ['60303009','UNIDAD EDUCATIVA ESTADAL JOSE LUIS AFANADOR','LA SABANITA'],
+      ['60303010','ESCUELA BASICA ESTADAL ANITA RAMIREZ','LA SABANITA'],
+      ['60303011','ESCUELA ESTADAL BASICA ANDRES BELLO','LA SABANITA'],
+      ['60303012','UNIDAD EDUCATIVA BOLIVARIANA SIMON BOLIVAR','LA SABANITA'],
+      ['60303013','ESCUELA MIXTA LA TRINIDAD','LA SABANITA'],
+      ['60303014','ESCUELA BASICA NACIONAL JOSE LUIS AFANADOR','LA SABANITA'],
+      ['60303015','ESCUELA BASICA MARGINAL JERUSALEN','LA SABANITA'],
+      ['60303016','ESCUELA BASICA NACIONAL LIBERTADOR','LA SABANITA'],
+      ['60303017','ESCUELA BASICA SIMON RODRIGUEZ CENTRO EDUCACION ADULTOS ACEITICO II','LA SABANITA'],
+      ['60303018','ESCUELA FE Y ALEGRIA LA INMACULADA','LA SABANITA'],
+      ['60303019','ESCUELA CONCENTRADA ESTADAL GENERAL ANTONIO GUZMAN BLANCO 100-35','LA SABANITA'],
+      ['60303020','ESCUELA ESTADAL NUESTRA SEÑORA DE COROMOTO','LA SABANITA'],
+      ['60303025','CENTRO DE EDUCACION INICIAL CARLOS AFANADOR REAL','LA SABANITA'],
+      ['60303026','ESCUELA INTEGRAL BOLIVARIANA MERCEDES VARGAS','LA SABANITA'],
+      ['60303027','CENTRO DE EDUCACION INICIAL EL MIRADOR','LA SABANITA'],
+      ['60303030','INSTITUTO DE EDUCACION ESPECIAL SABANITA','LA SABANITA'],
+      ['60303031','UNIDAD EDUCATIVA ESTADAL DIVINA MISERICORDIA','LA SABANITA'],
+      ['60303032','CENTRO DE EDUCACION INICIAL BOLIVARIANO PEDRO RAFAEL BUCARITO','LA SABANITA'],
+      ['60303033','UNIDAD EDUCATIVA MUNICIPAL DOCTOR JOSE MANUEL AGOSTO MENDEZ','LA SABANITA'],
+      ['60303034','UNIDAD EDUCATIVA ESTADAL BOLIVARIANA PROFESOR JUAN BAUTISTA GONZALEZ','LA SABANITA'],
+      ['60303035','UNIDAD EDUCATIVA ESTADAL INTEGRAL LAS MARGARITA','LA SABANITA'],
+      ['60303036','UNIDAD EDUCATIVA BOLIVARIANA BICENTENARIO','LA SABANITA'],
+      ['60303038','CENTRO EDUCACION INICIAL JOSE MANUEL SISO MARTINEZ','LA SABANITA'],
+      ['60303039','CENTRO EDUCACION INICIAL BUEN PASTOR','LA SABANITA'],
+      ['60303041','UNIDAD EDUCATIVA ESTADAL BOLIVARIANA JESUS SOTO','LA SABANITA'],
+      ['60303042','ESCUELA BASICA DON BRIGIDO NATERA RICCI','LA SABANITA'],
+      ['60303043','CENTRO EDUCACION INICIAL PASTORA DE REQUEZ','LA SABANITA'],
+      ['60303044','UNIDAD EDUCATIVA BOLIVARIANA BRISAS DEL ESTE I','LA SABANITA'],
+      ['60303045','CENTRO EDUCACION INICIAL LA SAPOARITA','LA SABANITA'],
+      ['60303046','UNIDAD EDUCATIVA ESTADAL BRISAS DEL ESTE II','LA SABANITA'],
+      ['60303047','ESCUELA TECNICA LUIS MARIA OLASO FE Y ALEGRIA','LA SABANITA'],
+      ['60303048','UNIDAD EDUCATIVA MUNICIPAL ESTADO NUEVA ESPARTA','LA SABANITA'],
+      ['60303049','UNIDAD EDUCATIVA COLEGIO DIVINO NIÑO JESUS','LA SABANITA'],
+      ['60303050','UNIDAD EDUCATIVA COLEGIO PRIVADO SION II','LA SABANITA'],
+      ['60303051','UNIDAD EDUCATIVA JESUS SOTO','LA SABANITA'],
+      ['60303052','UNIDAD EDUCATIVA COLEGIO PRIVADO INTEGRAL BOLIVAR','LA SABANITA'],
+      ['60303053','UNIDAD EDUCATIVA COLEGIO PRIVADO LA OCTAVA ESTRELLA','LA SABANITA'],
+      ['60303054','UNIDAD EDUCATIVA COLEGIO PRIVADO MORAL Y LUCES','LA SABANITA'],
+      ['60303055','CLUB DE LOS ABUELOS','LA SABANITA'],
+      ['60303056','BASE DE MISION CUYUNI EL MIRADOR','LA SABANITA'],
+      // VISTA HERMOSA (27)
+      ['60304001','INSTITUTO DE COOPERACION NACIONAL EDUCATIVA','VISTA HERMOSA'],
+      ['60304002','ESCUELA GRADUADA NEGRO PRIMERO NUMERO 2877','VISTA HERMOSA'],
+      ['60304003','ESCUELA BASICA NACIONAL AGOSTO MENDEZ','VISTA HERMOSA'],
+      ['60304004','ESCUELA ESTADAL JOSE LUIS ORSETTI','VISTA HERMOSA'],
+      ['60304005','COLEGIO MARIA MONTESSORI','VISTA HERMOSA'],
+      ['60304006','ESCUELA ESTADAL ELENA ACOSTA YANEZ','VISTA HERMOSA'],
+      ['60304007','ESCUELA TECNICA COMERCIAL DALLA COSTA','VISTA HERMOSA'],
+      ['60304008','JARDIN DE INFANCIA JOSEFA PASCAL','VISTA HERMOSA'],
+      ['60304009','ESCUELA BASICA FE Y ALEGRIA','VISTA HERMOSA'],
+      ['60304010','ESCUELA ESTADAL VIRGEN DEL VALLE','VISTA HERMOSA'],
+      ['60304012','UNIDAD EDUCATIVA TERESA DE LA PARRA','VISTA HERMOSA'],
+      ['60304013','ESCUELA BASICA CARMEN LUNA LEZAMA','VISTA HERMOSA'],
+      ['60304014','ESCUELA NACIONAL BASICA VISTA HERMOSA','VISTA HERMOSA'],
+      ['60304015','COLEGIO CRISTO REY','VISTA HERMOSA'],
+      ['60304016','ESCUELA BASICA ISABEL SALOM','VISTA HERMOSA'],
+      ['60304017','ESCUELA BASICA EXPERIMENTAL LA PARAGUA','VISTA HERMOSA'],
+      ['60304018','ESCUELA MUNICIPAL DOCTOR JUVENAL MONTES','VISTA HERMOSA'],
+      ['60304019','ESCUELA COLUMBO SILVA BOLIVAR','VISTA HERMOSA'],
+      ['60304021','ESCUELA BASICA MANUEL PIAR','VISTA HERMOSA'],
+      ['60304022','CICLO DIVERSIFICADO ANTONIO DIAZ','VISTA HERMOSA'],
+      ['60304023','JARDIN DE INFANCIA VISTA HERMOSA','VISTA HERMOSA'],
+      ['60304027','UNIDAD EDUCATIVA ESTADAL ANGOSTURITA II','VISTA HERMOSA'],
+      ['60304029','UNIDAD EDUCATIVA NACIONAL DE FORMACION DEPORTIVA BOLIVAR','VISTA HERMOSA'],
+      ['60304030','UNIDAD EDUCATIVA NACIONAL ARMANDO REVERON','VISTA HERMOSA'],
+      ['60304031','ESCUELA BASICA BOLIVARIANA ANGOSTURA','VISTA HERMOSA'],
+      ['60304032','UNIDAD EDUCATIVA NACIONAL PROFESOR JOSE FRANCISCO MIRANDA','VISTA HERMOSA'],
+      ['60304033','C.E.I.B ANDRES ELOY BLANCO','VISTA HERMOSA'],
+      // MARHUANTA (18)
+      ['60305001','ESCUELA TECNICA DE SALUD FRANCISCO VITANZA','MARHUANTA'],
+      ['60305002','ESCUELA CONCENTRADA MENCA DE LEONI','MARHUANTA'],
+      ['60305003','ESCUELA BASICA VENEZUELA','MARHUANTA'],
+      ['60305004','UNIDAD EDUCATIVA BOLIVARIANA 24 DE JULIO','MARHUANTA'],
+      ['60305005','ESCUELA BASICA BACHILLER FELIPE HERNANDEZ','MARHUANTA'],
+      ['60305006','UNIDAD EDUCATIVA NACIONAL PROFESOR CARMELO CASTILLO','MARHUANTA'],
+      ['60305007','ESCUELA BASICA MAIPURE II','MARHUANTA'],
+      ['60305009','ESCUELA INTEGRAL BOLIVARIANA SAMUEL ROBINSON','MARHUANTA'],
+      ['60305010','ESCUELA INTEGRAL BOLIVARIANA MONSEÑOR CESAR ORTEGA HERRERA','MARHUANTA'],
+      ['60305011','UNIDAD EDUCATIVA MUNICIPAL DOCTOR LUIS PASARELLA','MARHUANTA'],
+      ['60305012','UNIDAD EDUCATIVA SECTOR MAHRUANTA SUR','MARHUANTA'],
+      ['60305019','UNIDAD EDUCATIVA NACIONAL SAN VALENTIN','MARHUANTA'],
+      ['60305020','CENTRO DE EDUCACION INICIAL SIMONCITO ALTOS DE CAYAURIMA','MARHUANTA'],
+      ['60305022','UNIDAD EDUCATIVA BOLIVARIANA JOSE GIL FORTOUL NUCLEO ESCOLAR RURAL -308','MARHUANTA'],
+      ['60305023','UNIDAD EDUCATIVA NACIONAL LAS GARZAS NUCLEO ESCOLAR RURAL 308','MARHUANTA'],
+      ['60305024','24 DE JULIO','MARHUANTA'],
+      ['60305025','C.E.I.B LIBERTADOR','MARHUANTA'],
+      ['60305026','U.E.N ARTURO USLAR PIETRI','MARHUANTA'],
+      // JOSE ANTONIO PAEZ (22)
+      ['60306003','ESCUELA BASICA CONCENTRADA MANUEL PIAR EL DORADO','JOSE ANTONIO PAEZ'],
+      ['60306004','ESCUELA BASICA NACIONAL MARIA ZULIA DE MORALES','JOSE ANTONIO PAEZ'],
+      ['60306005','ESCUELA BASICA JOSE ANTONIO PAEZ','JOSE ANTONIO PAEZ'],
+      ['60306006','ESCUELA BASICA ESTADAL MANUEL CARLOS PIAR','JOSE ANTONIO PAEZ'],
+      ['60306007','UNIDAD EDUCATIVA BOLIVARIANA RURAL 19 DE ABRIL','JOSE ANTONIO PAEZ'],
+      ['60306008','ESCUELA ANTONIO JOSE DE SUCRE','JOSE ANTONIO PAEZ'],
+      ['60306009','UNIDAD EDUCATIVA ELEAZAR LOPEZ CONTRERAS','JOSE ANTONIO PAEZ'],
+      ['60306010','ESCUELA BASICA UNITARIA OROCOPICHE','JOSE ANTONIO PAEZ'],
+      ['60306011','UNIDAD EDUCATIVA COLEGIO SAN PABLO','JOSE ANTONIO PAEZ'],
+      ['60306012','UNIDAD EDUCATIVA SANTA ROSA DE LIMA FE Y ALEGRIA','JOSE ANTONIO PAEZ'],
+      ['60306013','PRE- ESCOLAR RAYITO DE LUZ','JOSE ANTONIO PAEZ'],
+      ['60306014','ESCUELA INTEGRAL BOLIVARIANA LOS CARIBES','JOSE ANTONIO PAEZ'],
+      ['60306020','UNIDAD EDUCATIVA BOLIVARIANA CHUPADERO NUCLEO ESCOLAR RURAL 582 - GUAIMIRE','JOSE ANTONIO PAEZ'],
+      ['60306021','UNIDAD EDUCATIVA BOLIVARIANA CARDOZO NUCLEO ESCOLAR RURAL 582','JOSE ANTONIO PAEZ'],
+      ['60306022','UNIDAD EDUCATIVA COLEGIO PRIVADO VILLA DEL SUR FE Y ALEGRIA','JOSE ANTONIO PAEZ'],
+      ['60306023','UNIDAD BOLIVARIANA LOS LIRIOS NUCLEO RURAL 582 - GUAIMIRE','JOSE ANTONIO PAEZ'],
+      ['60306024','ESCUELA BASICA CREACION EL CHAPARRAL','JOSE ANTONIO PAEZ'],
+      ['60306025','UNIDAD EDUCATIVA COLINAS BOLIVARIANAS','JOSE ANTONIO PAEZ'],
+      ['60306026','NUEVA GUAYANA ROBERT SERRA','JOSE ANTONIO PAEZ'],
+      ['60306027','COMANDANTE CHAVEZ','JOSE ANTONIO PAEZ'],
+      ['60306028','CENTRO DE EDUCACION INICIAL SANTA ROSA DE LIMA NER 582 GUAIMIRE','JOSE ANTONIO PAEZ'],
+      ['60306029','NER 582 GUAIMIRE ESCUELA BASICA NACIONAL 17 DE DICIEMBRE','JOSE ANTONIO PAEZ'],
+      // ORINOCO (3)
+      ['60307001','ESCUELA BASICA NACIONAL UNITARIA RAUL LEONI','ORINOCO'],
+      ['60307002','UNIDAD EDUCATIVA BOLIVARIANA NUMERO 34 EL ALMACEN','ORINOCO'],
+      ['60307003','ESCUELA INTEGRAL BOLIVARIANA MAYAGUA','ORINOCO'],
+      // PANAPANA (8)
+      ['60308001','UNIDAD EDUCATIVA BOLIVARIANA PALMARITO','PANAPANA'],
+      ['60308002','UNIDAD EDUCATIVA BOLIVARIANA NUMERO 1186. GUAIMIRE','PANAPANA'],
+      ['60308003','UNIDAD EDUCATIVA BOLIVARIANA BONGO','PANAPANA'],
+      ['60308004','ESCUELA BOLIVARIANA SIN NUMERO, LOS NEGRITOS','PANAPANA'],
+      ['60308005','UNIDAD EDUCATIVA BOLIVARIANA EL ROSARIO','PANAPANA'],
+      ['60308006','ESCUELA BASICA NACIONAL ANGOSTURITA SIN NUMERO','PANAPANA'],
+      ['60308007','UNIDAD EDUCATIVA ESTADAL BOCA DE MARHUANTA','PANAPANA'],
+      ['60308008','UNIDAD EDUCATIVA NACIONAL PUEBLO NUEVO','PANAPANA'],
+      // ZEA (9)
+      ['60309001','UNIDAD EDUCATIVA INTEGRAL BOLIVARIANA LA FLOR','ZEA'],
+      ['60309002','ESCUELA BASICA BOLIVARIANA NUMERO 56 LOS PIQUITOS','ZEA'],
+      ['60309003','ESCUELA ESTADAL CONCENTRADA NACIONAL 45-55- LOS HICOTEOS','ZEA'],
+      ['60309004','UNIDAD EDUCATIVA INTEGRAL BOLIVARIANA LA ESPERANZA','ZEA'],
+      ['60309005','UNIDAD EDUCATIVA INTEGRAL BOLIVARIANA LA CAROLINA','ZEA'],
+      ['60309006','ESCUELA ESTADAL CONCENTRADA NUMERO 115','ZEA'],
+      ['60309007','UNIDAD EDUCATIVA INTEGRAL BOLIVARIANA LA MATA DE TAPAQUIRE','ZEA'],
+      ['60309008','ESCUELA ESTADAL UNITARIA NUMERO 52','ZEA'],
+      ['60309009','ESCUELA INTEGRAL BOLIVARIANA CERRO E MONO','ZEA']
+    ];
+
+    // Comunidades, Códigos, UBCH y Calles por Parroquia (cc = Consejo Comunal, listo para siguientes Excel)
+    const COMUNIDADES_POR_PARROQUIA = {
+      'MARHUANTA': [
+        { cod:'6030502401', nom:'24 DE JULIO', ubch:'24 DE JULIO', cc:'', comuna:'', calles:['SANSIMON P/A - VILLA INFROMATIVA','CALLE LINEAS Y CALLE SAN MIGUEL','SAN SIMON','LOS SABANALES / LAS DELICIAS','EL UVERO','EL JUNCAL','CALLE KILOMETRO 7','PRINCIPAL LAS MERCEDES','CALLE LAS BATALLAS/ FUERZAS ARMADAS','AUTOPISTA K6','LA DELICIA P/U','JUMCAL P/U'] },
+        { cod:'6030502501', nom:'BARRIO VENEZUELA', ubch:'C.E.I.B LIBERTADOR', cc:'', comuna:'', calles:['PRINCIPAL','MIRANDA','CALLEJON NEGRO PRIMERO','24 DE JULIO','MEREY','BOLIVAR PARTE BAJA','MARIÑO','PAEZ','LA PATRIA','SULBARAN','PIAR','CARONI','ORINOCO','CALLEJON ORINOCO','AMAZONAS','LOS SILOS','PASEO SIMON BOLIVAR'] },
+        { cod:'6030502002', nom:'VICANOR', ubch:'CENTRO DE EDUCACION INICIAL SIMONCITO ALTOS DE CAYAURIMA', cc:'', comuna:'', calles:['TERRAZA 1 YURUARI - CAMINERIA A','TERRAZA 1 CAMINERIA B - ESACIONAMINETO','TERRAZA 2- CAMINERIA A','TERRAZA 2 CAMINERIA B - ESTACIONAMIENTO','TERRAZA 3 CHUCHIVERO - CAMINERIA A','TERRAZA 3 CAMINERIA B - ESTACIONAMIENTO','TERRAZA 4 CALLE CORUMO - CAMINERIA A','TERRAZA 4 CAMINERIA B - ESTACIONAMINETO','VILLA PARAISO'] },
+        { cod:'603050201',  nom:'ALTOS DE CAYAURIMA 1', ubch:'CENTRO DE EDUCACION INICIAL SIMONCITO ALTOS DE CAYAURIMA', cc:'', comuna:'', calles:['CATIALAMAR VARGAS1','CARMEN UREA','VARGAS 2','NAIGUATA A','NAIGUATA B','CARABALLEDA','MAIQUETIA VARGAS 3','MAIQUETIA B','LA GUAIRA A','LOS CARACAS','VARGAS 5','ANDRES BELLO A','ANDRES BELL B'] },
+        { cod:'6030500501', nom:'CASANOVA NORTE PARTE ALTA', ubch:'ESCUELA BASICA BACHILLER FELIPE HERNANDEZ', cc:'', comuna:'', calles:['RAFAEL FRANCO','LA VICTORIA CON MOLINA','QUEBRADITA','CARUTAL','JOSE FELIX RIVAS','LOS ACEITES','LOS CLAVELES','LOS PINOS','LOS OLIVOS','SANTA EDUVIGES','LAS FLORES','MENDOZA','CARACOL','SUCRE','FRANCISCA DUARTE','DALLA COSTA','LAS DELICIAS','12 DE FEBRERO'] },
+        { cod:'6030500502', nom:'CASANOVA NORTE PARTE BAJA', ubch:'ESCUELA BASICA BACHILLER FELIPE HERNANDEZ', cc:'', comuna:'', calles:['CARLOS ANDRES PEREZ P/B Y P/A','SIMON BLIVAR 1 Y 2','PARCELAMIENTO VITANZA I- II- II','PARCELAMIENTO BOLIVAR','BLANQUITA DE PEREZ','MARIA URANIA','URDANETA','CERRITO','CARACOL','SAN JOSE','AV. PASEO SIMON BLIVAR','CARURAL'] },
+        { cod:'6030500701', nom:'CHUPULUM', ubch:'ESCUELA BASICA MAIPURE II', cc:'', comuna:'', calles:['5 DE JULIO/ PILAR','FRANCISCO MIRANDA/ PRINCIPAL','BOLIVAR/ PIAR','PINTO SALINAS','SUCRE/ SIMON RODRIGUEZ','SAN MARTIN'] },
+        { cod:'6030500702', nom:'LA BOMBA', ubch:'ESCUELA BASICA MAIPURE II', cc:'', comuna:'', calles:['ROSAL','JOSE MARIA VARGAS','RAFAEL URDANETA','J.F RIVAS/ EL PROGRESO','ANZOATEGUI','MONAGAS','ARISMENDI','ANDRES BELLO','SIMON RODRIGUEZ','JESUS DE NAZARETH','CALLE PRINCIPAL'] },
+        { cod:'6030500703', nom:'LAS ISORAS', ubch:'ESCUELA BASICA MAIPURE II', cc:'', comuna:'', calles:['T 20 / T 21','T 22 / T23','MANZANA D / T 24','T 1 / MANZANA A','T 19 / T 18','MANZANAS C / B','T 2'] },
+        { cod:'6030500301', nom:'SECTOR RAFAEL URDANETA', ubch:'ESCUELA BASICA VENEZUELA', cc:'', comuna:'', calles:['ORINOCO','SUCRE Y MIRANDA','MANGO/PAJA/BAJA','BOLIVAR','SAN JOSE','MARIÑO','LIBERTADOR P/A Y P/B','CALLE FARRERA Y JOSE FELIZ RIVAS','3 DE NOVIEMBRE Y CAMPO ELIAS','ORQUIDEA','APAMTE','24 DE JULIO'] },
+        { cod:'6030500201', nom:'CAÑAFISTOLA 2', ubch:'ESCUELA CONCENTRADA MENCA DE LEONI', cc:'', comuna:'', calles:['LA GLORIA','SANTA ANA','NUEVA ESPERANZA','PAEZ','SUCRE I','SUCRE II','LOS SILOS','BELLA VISTA','BOLIVAR','LOS GENERALES I','LOS GENERALES II','LOS GENERALES III'] },
+        { cod:'6030501001', nom:'MARHUANTA NORTE', ubch:'ESCUELA INTEGRAL BOLIVARIANA MONSEÑOR CESAR ORTEGA HERRERA', cc:'', comuna:'', calles:['LAGITA 1','LAGITA 2','LAGITA 3','LAGITA 4','LAGITA 5','LAGITA 6','LOS RIOS','LOS FOREROS 1','LOS FOREROS 2','CAMBALACHE','ISAIAS 1','ISAIAS 2','ISAIAS 3','ARAGUANEY','JOSE GREGORIO MEJIAS','MANGAL','MI CAMPITO','SIMON BOLIVAR P/B','MONSEÑOR P/A','MONSEÑOR P/B','LA CANTERA','CALLEJON LA CANTERA','CALLEJON CARMEN','SIMON BOLIVAR P/A','2 D'] },
+        { cod:'6030500905', nom:'CASANOVA SUR 1', ubch:'ESCUELA INTEGRAL BOLIVARIANA SAMUEL ROBINSON', cc:'', comuna:'', calles:['PASEO SIMONS BOLIVAR','URB. RUIZ Y PAEZ','PRINCIPAAL','CALLEJON EZQUIEL ZAMORA','URB. PRIMERO BOLIVAR','JAIME LUSINCHI','URB. VILLA LOS RIOS','URB. VILLA AMANECER'] },
+        { cod:'6030500901', nom:'CASITAS I', ubch:'ESCUELA INTEGRAL BOLIVARIANA SAMUEL ROBINSON', cc:'', comuna:'', calles:['MANZANAS AP - AN','MANZANAS B - C','MANZANAS D - E','F Y REFUGIO ARCOIRIS','MANZANAS H - G','MANZANAS I - J'] },
+        { cod:'6030500902', nom:'CASITAS 2', ubch:'ESCUELA INTEGRAL BOLIVARIANA SAMUEL ROBINSON', cc:'', comuna:'', calles:['L / K','N / M','N / O / P','Q / R / O','SAN JUAN','R / Q'] },
+        { cod:'6030500903', nom:'CASITAS 3', ubch:'ESCUELA INTEGRAL BOLIVARIANA SAMUEL ROBINSON', cc:'', comuna:'', calles:['MANZANA V CON U','MANZANA W CON X','MANZANA Z-1 Y Z-2','MANZANA T','MANZANA Y','ANEXO','MAZANA S'] },
+        { cod:'6030500904', nom:'LAS PALMAS', ubch:'ESCUELA INTEGRAL BOLIVARIANA SAMUEL ROBINSON', cc:'', comuna:'', calles:['ESPERANZA Y VICTORIA','UNION Y ESPERANZA','AMOR Y FE P/A','CALLE LA PAZ'] },
+        { cod:'6030500101', nom:'CASANOVA SUR 3', ubch:'ESCUELA TECNICA DE SALUD FRANCISCO VITANZA', cc:'', comuna:'', calles:['CALLE BOULEVAR','PASEO SIMON BOLIVAR','EL MEREY','DORADA - URDANETA','ESTRELLA BAJA- MERCEDES','ESTRELLA ALTA','11 DE ABRIL PA','11 DE ABRIL PB','CHAPARRO','CALLE TAMARINDO','PRIMERO DE MAYO'] },
+        { cod:'6030502601', nom:'CASANOVA SUR 2', ubch:'U.E.N ARTURO USLAR PIETRI', cc:'', comuna:'', calles:['EL PROGRESO','MI JARDIN','LA IGLESIA','LA ESPERANZA','LAS MERCEDES P/B','HUGO CHAVEZ FRIAS','LOS MANGOS','LIBERTADOR','LOS ROSALES','LOS VECINOS','LAS MERCEDES P/A','LA ESTRELLA P/B','JOSE FELIX RIVAS','LA ESTRELLA P/A','JOSE FELIX RIVAS P/B','12 DE OCTUBRE','FRANCISCO DE MIRANDA','LA TRINIDAD','LA COROMOTO','LAS COLINAS'] },
+        { cod:'6030500401', nom:'SECTOR AGROTURISTICO 24 DE JULIO', ubch:'UNIDAD EDUCATIVA BOLIVARIANA 24 DE JULIO', cc:'', comuna:'', calles:['LAS BRISAS','KM 4','INDEPENDENCIA','CALLEJON GURI P/A Y P/B','LA LINEA P/A','SUCRE P/A Y P/B','PAEZ P/A Y P/B','LAS DELICIAS 2','LAS MERCEDES','EL PILAR','GURI P/A Y P/B','LIGIA PULIDO'] },
+        { cod:'6030502201', nom:'NUEVO HORIZONTE', ubch:'UNIDAD EDUCATIVA BOLIVARIANA JOSE GIL FORTOUL NUCLEO ESCOLAR RURAL -308', cc:'', comuna:'', calles:['LA CIEGA/ LAS FLORES/ SAN AGUSTIN','CANAIMA/ SAN MIGUEL','VICTORIA/LOS APAMATES','FRANCISCO DE MIRANDA PRINCIAL','ALI PRIMERA','BETZI GUZMAN','SAN FRANCISCO/ ANGOSTURA','EL MILAGRO'] },
+        { cod:'6030502202', nom:'SAN MIGUEL', ubch:'UNIDAD EDUCATIVA BOLIVARIANA JOSE GIL FORTOUL NUCLEO ESCOLAR RURAL -308', cc:'', comuna:'', calles:['1 A','1 B','2 A','2 B'] },
+        { cod:'6030501102', nom:'MAIPURE 1 LOS CAOBOS', ubch:'UNIDAD EDUCATIVA MUNICIPAL DOCTOR LUIS PASARELLA', cc:'', comuna:'', calles:['CALLEJON LOS CAOBOS','EL PORVENIR','LOS CAOBOS PARTE MEDIA','LOS CAOBOS PARTE ALTA','ROSALES MONAGAS','SAN SIMON','OS CAOBOS PARTE BAJA','VIRGEN DEL VALLE','CALLE SAN JOSE','SANTA BARBARA 1FEB'] },
+        { cod:'6030501101', nom:'VILLA LOLA', ubch:'UNIDAD EDUCATIVA MUNICIPAL DOCTOR LUIS PASARELLA', cc:'', comuna:'', calles:['CALLE PAEZ','CEDEÑO','MONAGAS Y ANDRES BELLO','ALI PRIMERA Y CALLEJON SAN JOSE','PIAR','SAN RAFAEL','PROGRESO','TROPICAL Y HUMBOLL','LINDERO Y GALLERAS','PAZ','SAN RAMON'] },
+        { cod:'6030502302', nom:'11 DE ENERO', ubch:'UNIDAD EDUCATIVA NACIONAL LAS GARZAS NUCLEO ESCOLAR RURAL 308', cc:'', comuna:'', calles:['ROSAS','ARAGUANEY','VICTORIA','MIS AMORES','PILON','PAZ','SAN AGUSTIN','MEREY','SIMON BOLIVAR','UNION','CANAAN','VIÑA DEL SEÑOR','GLORIA DE DIOS'] },
+        { cod:'6030502301', nom:'LAS GARZAS', ubch:'UNIDAD EDUCATIVA NACIONAL LAS GARZAS NUCLEO ESCOLAR RURAL 308', cc:'', comuna:'', calles:['PRINCIPAL','LAS GOLONDRINAS P/A','LAS GOLONDRINAS P/B','24 DE JULIO','LAS REINITAS','LOS TURPIALES','AZULEJOS','GIRASOLES','LOS APAMATES','LAS GARZITAS','LOS ROSALES','LOS ACEITES','LAS FLORES','LOS LAURELES','LOS TULIPANES','LAS AZUCENAS'] },
+        { cod:'6030500602', nom:'MAIPURE I PARTE ALTA', ubch:'UNIDAD EDUCATIVA NACIONAL PROFESOR CARMELO CASTILLO', cc:'', comuna:'', calles:['BRASIL/ RESD. CASANOVA','PORVENIR','MONAGAS','CALLEJON SAN JOSE','LA LUCHA','MUNDO AZUL','MUNDO AZUL II','MUNDO AZUL III','BOLIVAR/ AV BOLIVAR','CALLE VENEZUELA','ESPERANZA','DALLA COSTA','JOSE FELIX RIVAS','SUCRE'] },
+        { cod:'6030500601', nom:'MAIPURE 1 S/3', ubch:'UNIDAD EDUCATIVA NACIONAL PROFESOR CARMELO CASTILLO', cc:'', comuna:'', calles:['PRINCIPAL','DEL VALLE','INDEPENDENCIA Y TULIPANES','DOÑA ANA C/1','DOÑA ANA C/2','MONAGAS P/A','3MARIAS','MONAGAS P/B','DOÑA ANA C/4','UNIVERSIDAD','BOLIVAR','14 DE FEBRERO'] },
+        { cod:'6030501903', nom:'CAYAURIMA 4', ubch:'UNIDAD EDUCATIVA NACIONAL SAN VALENTIN', cc:'', comuna:'', calles:['T1 PB','T4','T3','T5 PA','T6 PA','T1 PA','T7 PB','T7 PA','T6 PB','T5 PB','T2 PA','T2 PB'] },
+        { cod:'6030501901', nom:'LA ORQUIDEA', ubch:'UNIDAD EDUCATIVA NACIONAL SAN VALENTIN', cc:'', comuna:'', calles:['CALLE PRINCIPAL','FRANCISCO FAJARDO I','FRANCISCO FAJARDO II','CARNIVALLE I','CARNIVALLE II','CARNIVALLE III','LOS PROCERES','PEDRO CAMEJO I','PEDRO CAMEJO II','19 DE ABRIL','ORINOCO','SALTA ANGEL I','SALTO ANGEL II'] },
+        { cod:'6030501904', nom:'SAN VALENTIN', ubch:'UNIDAD EDUCATIVA NACIONAL SAN VALENTIN', cc:'', comuna:'', calles:['SIMON BOLIVAR','PAEZ P/B','PAEZ P/A','PRINCIPAL P/B','PRINCIPAL P/A','SUCRE P/A','SUCRE P/B','RICAURTE','FUERZAS ARMADAS','FRANCISCO DE MIRANDA PRINCIAL','VICTORIA','VIRGEN DEL VALLE','LA FELICIDAD','MORONTA','SAN JOSE','SALAS','URDANETA','LAS FLORES','FELIPE CAMEJO / CAYAURIMA'] },
+        { cod:'6030501902', nom:'VISTA AL ORINOCO', ubch:'UNIDAD EDUCATIVA NACIONAL SAN VALENTIN', cc:'', comuna:'', calles:['CHEGUEVARA / LERICO','TRINIDAD / MORO','HUGO CHAVEZ'] },
+        { cod:'6030501201', nom:'MARHUANTA SUR', ubch:'UNIDAD EDUCATIVA SECTOR MAHRUANTA SUR', cc:'', comuna:'', calles:['PASEO SIMON BOLIVAR 1 Y 2','SANTA CRUZ','EL MUERTICO / SAN RAMON','ANZOATEGUI','SAN MIGUEL','1 Y 2','JOSE FELIX RIVAS','COLINA/ CALLEJON COLINA/ CEDEÑO ARCO IRIS','URINAM','27 DE ENERO','GRANZONAL P/A','SABANALES','JIMENEZ P/A','ANTONIO LIZARDI','SUIZA 1 Y 2','BUENOS AIRES PRIMAVERA','SANTA CRUZ ALTA','LUZ DEL MUNDO VILLA BRASIL/ JOSE GUZMAN','GRANZONAL P/B','CALLEJON BOLIVAR','SABANALES P/B','JIMENEZ P/B','BASIL Y SAN DIEGO'] }
+      ],
+      'ORINOCO': [
+        { cod:'6030700101', nom:'LA FLORIDA', ubch:'ESCUELA BASICA NACIONAL UNITARIA RAUL LEONI', cc:'', comuna:'', calles:['CALLE EL PROGRESO','CALLE LA LINEA','CALLE LA FE'] },
+        { cod:'6030700102', nom:'LAS CASITAS', ubch:'ESCUELA BASICA NACIONAL UNITARIA RAUL LEONI', cc:'', comuna:'', calles:['CALLE CENTRAL','CALLE PRINCIPAL','CALLE RAUDAL'] },
+        { cod:'6030700302', nom:'AGUA LINDA', ubch:'ESCUELA INTEGRAL BOLIVARIANA MAYAGUA', cc:'', comuna:'', calles:['SANTA TERESITA 2','TENTEDUROS','SANTA TERESITA 1','CALLE EL TANQUE'] },
+        { cod:'6030700401', nom:'CURIAPO', ubch:'ESCUELA INTEGRAL BOLIVARIANA MAYAGUA', cc:'', comuna:'', calles:['LA ROSA','JUAN RAMIREZ','MAPARE','LA DANTA','GUAIMIRE'] },
+        { cod:'6030700305', nom:'INDIGENA KARIÑA MAYAGUA', ubch:'ESCUELA INTEGRAL BOLIVARIANA MAYAGUA', cc:'', comuna:'', calles:['EL SHADDAY','LAS TRES CHURUATAS','CALLE EL MORICHAL','UN RAYO DE LUZ','SANTA TERESA','CALLE EL MORICHAL 2','CALLE PRINCIPAL','CALLE EL TANQUE'] },
+        { cod:'6030700303', nom:'LA COCHINERA', ubch:'ESCUELA INTEGRAL BOLIVARIANA MAYAGUA', cc:'', comuna:'', calles:['PRINCIPAL'] },
+        { cod:'6030700301', nom:'LAS BOMBITAS', ubch:'ESCUELA INTEGRAL BOLIVARIANA MAYAGUA', cc:'', comuna:'', calles:['CALLE PRINCIPAL'] },
+        { cod:'6030700305', nom:'MATAGEY', ubch:'ESCUELA INTEGRAL BOLIVARIANA MAYAGUA', cc:'', comuna:'', calles:['PRINCIPAL'] },
+        { cod:'6030700306', nom:'TRAPICHITO', ubch:'ESCUELA INTEGRAL BOLIVARIANA MAYAGUA', cc:'', comuna:'', calles:['CALLE PRINCIPAL TRAPICHITO'] },
+        { cod:'6030700202', nom:'EL ALMACEN', ubch:'UNIDAD EDUCATIVA BOLIVARIANA NUMERO 34 EL ALMACEN', cc:'', comuna:'', calles:['CALLE PRINCIPAL # 1','CALLE LOS ACEITES','CALLE PRINCIPAL','CALLE LA CANCHA','CALLE CENTRO PESQUERO','CALLE PRINCIPAL # 2','CALLE LOS ALEVINES','CALLE RIVERAS DEL RIO'] },
+        { cod:'6030700204', nom:'LA CHIVERA', ubch:'UNIDAD EDUCATIVA BOLIVARIANA NUMERO 34 EL ALMACEN', cc:'', comuna:'', calles:['PRINCIPAL'] },
+        { cod:'6030700201', nom:'LA VIGIA', ubch:'UNIDAD EDUCATIVA BOLIVARIANA NUMERO 34 EL ALMACEN', cc:'', comuna:'', calles:['LA CASITA','VIA EL ALMACEN'] },
+        { cod:'6030700203', nom:'QUEREBERO', ubch:'UNIDAD EDUCATIVA BOLIVARIANA NUMERO 34 EL ALMACEN', cc:'', comuna:'', calles:['REVOLUCIONARIOS 1','REVOLUCIONARIOS 2','REVOLUCIONARIOS 3','EL CAÑAFISTALO','EL COMEDOR','EL MEREY','LAS MULAS'] }
+      ],
+      'PANAPANA': [
+        { cod:'6030800601', nom:'ANGOSTURITA', ubch:'ESCUELA BASICA NACIONAL ANGOSTURITA SIN NUMERO', cc:'', comuna:'', calles:['SAN MARTIN','LA MACOYA','CALLE PRINCIPAL'] },
+        { cod:'6030800602', nom:'CRUCE CON BOLIVAR', ubch:'ESCUELA BASICA NACIONAL ANGOSTURITA SIN NUMERO', cc:'', comuna:'', calles:['CALLE PRINCIPAL 1','CALLE PRINCIPAL 2'] },
+        { cod:'6030800402', nom:'GRAN PODER DE DIOS', ubch:'ESCUELA BOLIVARIANA SIN NUMERO, LOS NEGRITOS', cc:'', comuna:'', calles:['CALLE MATA RICA','LAS GALDERAS'] },
+        { cod:'6030800401', nom:'LAS GALDERAS', ubch:'ESCUELA BOLIVARIANA SIN NUMERO, LOS NEGRITOS', cc:'', comuna:'', calles:['CALLE PRINCIPAL','CALLE LA MACHERA','CALLE EL CERRIRO','CALLE ORINOCO','CALLE VALLE SABANA','CALLE MATA RICA'] },
+        { cod:'6030800404', nom:'LOS NEGRITOS', ubch:'ESCUELA BOLIVARIANA SIN NUMERO, LOS NEGRITOS', cc:'', comuna:'', calles:['CALLE PRINCIPAL','CALLE EL PARAISO','CALLE CEDEÑO'] },
+        { cod:'6030800403', nom:'MAJOMO KM 40/55', ubch:'ESCUELA BOLIVARIANA SIN NUMERO, LOS NEGRITOS', cc:'', comuna:'', calles:['MAJOMO KM 40/55'] },
+        { cod:'6030800302', nom:'AGRICOLA EL AMPARO KM 32', ubch:'UNIDAD EDUCATIVA BOLIVARIANA BONGO', cc:'', comuna:'', calles:['CALLE JUSTICIA','CALLE LAGUNA'] },
+        { cod:'6030800501', nom:'CURRUCAY', ubch:'UNIDAD EDUCATIVA BOLIVARIANA BONGO', cc:'', comuna:'', calles:['CALLE 1'] },
+        { cod:'6030800301', nom:'SAN JOSE DE BONGO', ubch:'UNIDAD EDUCATIVA BOLIVARIANA BONGO', cc:'', comuna:'', calles:['CALLE PRINCIPAL','CALLE 1 Y 2','CALLE 3','CALLE VIRGEN DEL VALLE','CALLE LA LAGUNA','CALLE LA JUSTICIA Y EL CARMEN','INVACION 1','INVACION 2'] },
+        { cod:'6030800502', nom:'EL ROSARIO', ubch:'UNIDAD EDUCATIVA BOLIVARIANA EL ROSARIO', cc:'', comuna:'', calles:['CALLE LAS PARCELAS','CALLE PRINCIPAL','CALLE EL SILENCIO','CALLE EL CANAN','CALLE DEL MEDIO'] },
+        { cod:'6030800205', nom:'AGUA VIVA', ubch:'UNIDAD EDUCATIVA BOLIVARIANA NUMERO 1186. GUAIMIRE', cc:'', comuna:'', calles:['CALLE GILGAL','CALLE MONSERRAT'] },
+        { cod:'6030800203', nom:'AMARUCA 1', ubch:'UNIDAD EDUCATIVA BOLIVARIANA NUMERO 1186. GUAIMIRE', cc:'', comuna:'', calles:['CALLE SIMON BOLIVAR','CALLE PRADO DEL ESTE','CALLE AGUA DULCE','CALLE TIERRA DE ESPERANZA','CALLE JOSE NASARIO'] },
+        { cod:'6030800204', nom:'AMARUCA 2 Y 3', ubch:'UNIDAD EDUCATIVA BOLIVARIANA NUMERO 1186. GUAIMIRE', cc:'', comuna:'', calles:['CALLE CARABOBO','CALLE EL CARMEN Y SECTOR 4','CALLE FUENTE TIUNA'] },
+        { cod:'6030800201', nom:'GUAIMIRE 1', ubch:'UNIDAD EDUCATIVA BOLIVARIANA NUMERO 1186. GUAIMIRE', cc:'', comuna:'', calles:['CALLE PRINCIPAL I','CALLE PRINCIPAL II','CALLE SANTA FE','CALLE LA CAPONERA','CALLE BENTARRON'] },
+        { cod:'6030800202', nom:'GUAINIRE 2', ubch:'UNIDAD EDUCATIVA BOLIVARIANA NUMERO 1186. GUAIMIRE', cc:'', comuna:'', calles:['CALLE TIERRA Y HOMBRES LIBRES','CALLE LA REJA,LA CAPONERA,LA MARIPOSA','KM30/EL ACEITE','CALLE LAS GLANDOLAS/LA IGLESIA','CALLE LA LAJA','CALLE LA ESCUELA/TENTE DURO','CALLE LA CURVA/LA ALTURA'] },
+        { cod:'6030800104', nom:'EL CANEY', ubch:'UNIDAD EDUCATIVA BOLIVARIANA PALMARITO', cc:'', comuna:'', calles:['CALLE PRINCIPAL','CALLE LAS FLORES'] },
+        { cod:'6030800101', nom:'PALMARITO 1', ubch:'UNIDAD EDUCATIVA BOLIVARIANA PALMARITO', cc:'', comuna:'', calles:['CALLE PRINCIPAL LAS PARCELAS','CALLE PRINCIPAL TRAMO 2 SABANETA','CALLE PRINCIPAL TRAMO 3','CALLE PRINCIPAL TRAMO 4','CALLE DEL RIO ORINOCO','CALLE PRINCIPAL SAN RAFAEL','CALLE JERUSALEN'] },
+        { cod:'6030800102', nom:'PALMARITO 2', ubch:'UNIDAD EDUCATIVA BOLIVARIANA PALMARITO', cc:'', comuna:'', calles:['CALLE PRINCIPAL'] },
+        { cod:'6030800701', nom:'BOCA DE MARHUANTA', ubch:'UNIDAD EDUCATIVA ESTADAL BOCA DE MARHUANTA', cc:'', comuna:'', calles:['CALLE SISOR #1','CALLE SISOR #2'] },
+        { cod:'6030800702', nom:'PUERTO MIRANDA 1', ubch:'UNIDAD EDUCATIVA ESTADAL BOCA DE MARHUANTA', cc:'', comuna:'', calles:['CALLE FRANCISCO DE MIRANDA','CALLE EZEQUIEL ZAMORA'] },
+        { cod:'6030800703', nom:'PUERTO MIRANDA 2', ubch:'UNIDAD EDUCATIVA ESTADAL BOCA DE MARHUANTA', cc:'', comuna:'', calles:['CALLE 1,2'] },
+        { cod:'6030800704', nom:'PUERTO MIRANDA 3', ubch:'UNIDAD EDUCATIVA ESTADAL BOCA DE MARHUANTA', cc:'', comuna:'', calles:['CALLE 2','CALLE 3'] },
+        { cod:'6030800103', nom:'MARIQUITA 1 Y 2', ubch:'UNIDAD EDUCATIVA NACIONAL PUEBLO NUEVO', cc:'', comuna:'', calles:['CALLE LIBERTAD','CALLE EL CANEY'] },
+        { cod:'6030800801', nom:'PUEBLO NUEVO DE BONGO', ubch:'UNIDAD EDUCATIVA NACIONAL PUEBLO NUEVO', cc:'', comuna:'', calles:['CALLE UNION','CALLE PRINCIPAL 1','CALLE PRINCIPAL 2'] }
+      ]
+    };
+
+    function normalizeText(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toUpperCase()
+        .trim();
+    }
+
+    function findUbchForComunidad(parroquia, ubchNombre, codComunidad) {
+      const normUbch = normalizeText(ubchNombre);
+      const list = UBCH_RAW.filter(u => u[2] === parroquia);
+      let found = list.find(u => normalizeText(u[1]) === normUbch);
+      if (!found && codComunidad && codComunidad.length >= 8) {
+        const prefix = codComunidad.slice(0, 8);
+        found = list.find(u => u[0] === prefix);
+      }
+      return found ? { codigo: found[0], nombre: found[1] } : { codigo: '', nombre: ubchNombre || '' };
+    }
 
     // Elementos del DOM
     const loginView = document.getElementById('loginView');
@@ -1277,13 +1688,11 @@
       alertBox.style.display = 'none';
     }
 
-    // Restaurar sesión si ya estaba abierta en esta pestaña
     const savedSessionUser = sessionStorage.getItem('sireb_user');
     if (savedSessionUser) {
       showHome(savedSessionUser);
     }
 
-    // Mostrar / ocultar contraseña
     togglePasswordBtn.addEventListener('click', () => {
       const isPassword = passwordInput.getAttribute('type') === 'password';
       passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
@@ -1302,7 +1711,6 @@
       alert('Acceso administrador: Usuario "admin" | Clave "1234567890"');
     });
 
-    // Validación de Login (admin local + consulta opcional a colección "usuarios" en Firestore)
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
@@ -1317,7 +1725,6 @@
 
       alertBox.style.display = 'none';
 
-      // 1. Acceso administrador directo
       if (userVal.toLowerCase() === ADMIN_USER) {
         if (passVal === ADMIN_PASS) {
           showHome('ADMIN');
@@ -1328,7 +1735,6 @@
         return;
       }
 
-      // 2. Verificar si existe otro usuario en la colección "usuarios" de Firestore
       btnLoginSubmit.disabled = true;
       btnLoginSubmit.textContent = 'Verificando...';
 
@@ -1357,7 +1763,7 @@
       }
     });
 
-    // ================= LÓGICA DE HOME Y FIRESTORE =================
+    // ================= NAVEGACIÓN Y MENÚS =================
     const sidebar = document.getElementById('sidebar');
     document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
       sidebar.classList.toggle('collapsed');
@@ -1385,64 +1791,121 @@
       showLogin();
     });
 
-    // Filtros territoriales en cascada
-    const dataTerritorial = {
-      'BOLIVAR': {
-        'ANGOSTURA DEL ORINOCO': ['CATEDRAL', 'VISTA HERMOSA', 'AGUA SALADA', 'LA SABANITA', 'MARHUANTA'],
-        'CARONI': ['CACHAMAY', 'CHIRICA', 'DALLA COSTA', 'UNARE']
-      },
-      'MIRANDA': {
-        'SUCRE': ['PETARE', 'FILAS DE MARICHE', 'LA DOLORITA', 'CAUCAGUITA'],
-        'GUAICAIPURO': ['LOS TEQUES', 'CECILIO ACOSTA']
-      },
-      'DISTRITO CAPITAL': {
-        'LIBERTADOR': ['EL VALLE', 'SUCRE', '23 DE ENERO', 'SAN JUAN']
-      }
-    };
-
+    // ================= FILTROS TERRITORIALES (UTM) EN CASCADA =================
     const selEstado = document.getElementById('selEstado');
     const selMunicipio = document.getElementById('selMunicipio');
     const selParroquia = document.getElementById('selParroquia');
-    const selComuna = document.getElementById('selComuna');
-    const selUbch = document.getElementById('selUbch');
     const selComunidad = document.getElementById('selComunidad');
+    const selUbch = document.getElementById('selUbch');
+    const selConsejoComunal = document.getElementById('selConsejoComunal');
     const selCalle = document.getElementById('selCalle');
+
+    function populateFilterParroquias() {
+      selParroquia.innerHTML = '<option value="">Todas las parroquias...</option>';
+      PARROQUIAS_ANGOSTURA.forEach(p => {
+        selParroquia.innerHTML += `<option value="${escapeHTML(p)}">${escapeHTML(p)}</option>`;
+      });
+    }
+
+    function populateFilterComunidadesAndUbch(parroquia) {
+      selComunidad.innerHTML = '<option value="">Todas las comunidades...</option>';
+      selUbch.innerHTML = '<option value="">Todas las UBCH...</option>';
+      selConsejoComunal.innerHTML = '<option value="">Todos...</option>';
+      selCalle.innerHTML = '<option value="">Todas las calles...</option>';
+
+      const ubchs = parroquia ? UBCH_RAW.filter(u => u[2] === parroquia) : UBCH_RAW;
+      ubchs.forEach(u => {
+        selUbch.innerHTML += `<option value="${escapeHTML(u[0])}">${escapeHTML(u[0])} - ${escapeHTML(u[1])}</option>`;
+      });
+
+      const comunidades = parroquia
+        ? (COMUNIDADES_POR_PARROQUIA[parroquia] || [])
+        : Object.values(COMUNIDADES_POR_PARROQUIA).flat();
+
+      const ccSet = new Set();
+      comunidades.forEach(c => {
+        selComunidad.innerHTML += `<option value="${escapeHTML(c.cod)}">${escapeHTML(c.nom)} (${escapeHTML(c.cod)})</option>`;
+        if (c.cc) ccSet.add(c.cc);
+      });
+      ccSet.forEach(cc => {
+        selConsejoComunal.innerHTML += `<option value="${escapeHTML(cc)}">${escapeHTML(cc)}</option>`;
+      });
+    }
 
     selEstado.addEventListener('change', () => {
       selMunicipio.innerHTML = '<option value="">Seleccione...</option>';
-      selParroquia.innerHTML = '<option value="">Seleccione...</option>';
-      if (selEstado.value && dataTerritorial[selEstado.value]) {
-        Object.keys(dataTerritorial[selEstado.value]).forEach(mun => {
-          selMunicipio.innerHTML += `<option value="${mun}">${mun}</option>`;
-        });
+      if (selEstado.value === 'BOLIVAR') {
+        selMunicipio.innerHTML += '<option value="ANGOSTURA DEL ORINOCO">ANGOSTURA DEL ORINOCO</option>';
       }
-      renderTable();
+      selParroquia.innerHTML = '<option value="">Seleccione...</option>';
+      selComunidad.innerHTML = '<option value="">Seleccione...</option>';
+      selUbch.innerHTML = '<option value="">Seleccione...</option>';
+      selConsejoComunal.innerHTML = '<option value="">Seleccione...</option>';
+      selCalle.innerHTML = '<option value="">Seleccione...</option>';
+      actualizarVista();
     });
 
     selMunicipio.addEventListener('change', () => {
-      selParroquia.innerHTML = '<option value="">Seleccione...</option>';
-      if (selEstado.value && selMunicipio.value && dataTerritorial[selEstado.value][selMunicipio.value]) {
-        dataTerritorial[selEstado.value][selMunicipio.value].forEach(parr => {
-          selParroquia.innerHTML += `<option value="${parr}">${parr}</option>`;
-        });
+      if (selMunicipio.value === 'ANGOSTURA DEL ORINOCO') {
+        populateFilterParroquias();
+        populateFilterComunidadesAndUbch('');
+      } else {
+        selParroquia.innerHTML = '<option value="">Seleccione...</option>';
+        selComunidad.innerHTML = '<option value="">Seleccione...</option>';
+        selUbch.innerHTML = '<option value="">Seleccione...</option>';
+        selConsejoComunal.innerHTML = '<option value="">Seleccione...</option>';
+        selCalle.innerHTML = '<option value="">Seleccione...</option>';
       }
-      renderTable();
+      actualizarVista();
     });
 
-    document.querySelectorAll('.filter-select').forEach(sel => {
-      if (sel !== selEstado && sel !== selMunicipio) {
-        sel.addEventListener('change', renderTable);
+    selParroquia.addEventListener('change', () => {
+      populateFilterComunidadesAndUbch(selParroquia.value);
+      actualizarVista();
+    });
+
+    selComunidad.addEventListener('change', () => {
+      selCalle.innerHTML = '<option value="">Todas las calles...</option>';
+      const cod = selComunidad.value;
+      if (cod) {
+        const list = selParroquia.value
+          ? (COMUNIDADES_POR_PARROQUIA[selParroquia.value] || [])
+          : Object.values(COMUNIDADES_POR_PARROQUIA).flat();
+        const com = list.find(c => c.cod === cod);
+        if (com) {
+          const par = selParroquia.value || Object.keys(COMUNIDADES_POR_PARROQUIA).find(p => COMUNIDADES_POR_PARROQUIA[p].some(x => x.cod === cod));
+          const ubchInfo = findUbchForComunidad(par, com.ubch, com.cod);
+          if (ubchInfo.codigo) selUbch.value = ubchInfo.codigo;
+          if (com.cc) selConsejoComunal.value = com.cc;
+          com.calles.forEach(calle => {
+            selCalle.innerHTML += `<option value="${escapeHTML(calle)}">${escapeHTML(calle)}</option>`;
+          });
+        }
       }
+      actualizarVista();
+    });
+
+    [selUbch, selConsejoComunal, selCalle].forEach(sel => {
+      sel.addEventListener('change', actualizarVista);
     });
 
     document.getElementById('clearFiltersBtn').addEventListener('click', () => {
-      document.querySelectorAll('.filter-select').forEach(sel => { sel.value = ''; });
-      selMunicipio.innerHTML = '<option value="">Seleccione...</option>';
-      selParroquia.innerHTML = '<option value="">Seleccione...</option>';
-      renderTable();
+      selEstado.value = 'BOLIVAR';
+      selMunicipio.innerHTML = '<option value="">Seleccione...</option><option value="ANGOSTURA DEL ORINOCO">ANGOSTURA DEL ORINOCO</option>';
+      selMunicipio.value = 'ANGOSTURA DEL ORINOCO';
+      populateFilterParroquias();
+      populateFilterComunidadesAndUbch('');
+      actualizarVista();
     });
 
-    // Escucha en tiempo real de la colección "militantes" en Firestore
+    // Inicializar selects UTM por defecto en Bolívar / Angostura del Orinoco (sin filtrar registros)
+    selEstado.value = 'BOLIVAR';
+    selMunicipio.innerHTML = '<option value="">Seleccione...</option><option value="ANGOSTURA DEL ORINOCO">ANGOSTURA DEL ORINOCO</option>';
+    selMunicipio.value = 'ANGOSTURA DEL ORINOCO';
+    populateFilterParroquias();
+    populateFilterComunidadesAndUbch('');
+
+    // ================= FIRESTORE Y CONTADORES =================
     function iniciarEscuchaFirestore() {
       if (unsubscribeMilitantes) return;
 
@@ -1454,52 +1917,60 @@
           id: docSnap.id,
           ...docSnap.data()
         }));
-        actualizarContadores();
-        renderTable();
+        actualizarVista();
       }, (error) => {
         console.error('Error en Firestore:', error);
         dbStatusText.textContent = 'Revisar reglas Firestore';
         document.getElementById('militantesTableBody').innerHTML =
-          `<tr><td colspan="7" style="text-align:center; color:#b91c1c; padding:20px;">No se pudo leer la colección "militantes". Verifica que las reglas de Firestore permitan lectura/escritura.</td></tr>`;
+          `<tr><td colspan="8" style="text-align:center; color:#b91c1c; padding:20px;">No se pudo leer la colección "militantes". Verifica que las reglas de Firestore permitan lectura/escritura.</td></tr>`;
       });
     }
 
-    function actualizarContadores() {
-      const activos = militantes.filter(m => m.estatus === 'ACTIVO');
-      const totalCcbi = activos.filter(m => m.tipo === 'CCBI').length;
-      const totalCbbi = activos.filter(m => m.tipo === 'CBBI').length;
+    function coincideFiltrosTerritoriales(m) {
+      const estadoFiltro = selEstado.value;
+      const munFiltro = selMunicipio.value;
+      const parrFiltro = selParroquia.value;
+      const comFiltro = selComunidad.value;
+      const ubchFiltro = selUbch.value;
+      const ccFiltro = selConsejoComunal.value;
+      const calleFiltro = selCalle.value;
 
-      document.getElementById('countMilCcbi').textContent = totalCcbi;
-      document.getElementById('countMilCbbi').textContent = totalCbbi;
+      if (estadoFiltro && m.estado && m.estado !== estadoFiltro) return false;
+      if (munFiltro && m.municipio && m.municipio !== munFiltro) return false;
+      if (parrFiltro && m.parroquia !== parrFiltro) return false;
+      if (comFiltro && m.codigoComunidad !== comFiltro && m.comunidad !== comFiltro) return false;
+      if (ubchFiltro && m.codigoUbch !== ubchFiltro && m.ubch !== ubchFiltro) return false;
+      if (ccFiltro && m.consejoComunal !== ccFiltro) return false;
+      if (calleFiltro && m.calle !== calleFiltro) return false;
+      return true;
+    }
+
+    function actualizarContadores() {
+      const activos = militantes.filter(m => m.estatus === 'ACTIVO' && coincideFiltrosTerritoriales(m));
+
+      const ubchSet = new Set(activos.map(m => m.codigoUbch || m.ubch).filter(Boolean));
+      const ccbiMil = activos.filter(m => m.tipo === 'CCBI');
+      const cbbiMil = activos.filter(m => m.tipo === 'CBBI');
+
+      const ccbiEstructuras = new Set(ccbiMil.map(m => m.codigoComunidad || m.comunidad || m.id));
+      const cbbiEstructuras = new Set(cbbiMil.map(m => `${m.codigoComunidad || m.comunidad || ''}|${m.calle || m.id}`));
+
+      document.getElementById('countUbch').textContent = ubchSet.size;
+      document.getElementById('countCcbi').textContent = ccbiEstructuras.size;
+      document.getElementById('countCbbi').textContent = cbbiEstructuras.size;
+      document.getElementById('countMilCcbi').textContent = ccbiMil.length;
+      document.getElementById('countMilCbbi').textContent = cbbiMil.length;
     }
 
     const tbody = document.getElementById('militantesTableBody');
 
     function renderTable() {
-      const estadoFiltro = selEstado.value;
-      const munFiltro = selMunicipio.value;
-      const parrFiltro = selParroquia.value;
-      const comunaFiltro = selComuna.value;
-      const ubchFiltro = selUbch.value;
-      const comunidadFiltro = selComunidad.value;
-      const calleFiltro = selCalle.value;
-
-      const filtrados = militantes.filter(m => {
-        if (m.estatus !== currentTab) return false;
-        if (estadoFiltro && m.estado !== estadoFiltro) return false;
-        if (munFiltro && m.municipio !== munFiltro) return false;
-        if (parrFiltro && m.parroquia !== parrFiltro) return false;
-        if (comunaFiltro && m.comuna !== comunaFiltro) return false;
-        if (ubchFiltro && m.ubch !== ubchFiltro) return false;
-        if (comunidadFiltro && m.comunidad !== comunidadFiltro) return false;
-        if (calleFiltro && m.calle !== calleFiltro) return false;
-        return true;
-      });
+      const filtrados = militantes.filter(m => m.estatus === currentTab && coincideFiltrosTerritoriales(m));
 
       tbody.innerHTML = '';
 
       if (filtrados.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#6b7280; padding:20px;">No hay militantes ${currentTab.toLowerCase()}s registrados para los filtros seleccionados.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#6b7280; padding:20px;">No hay militantes ${currentTab.toLowerCase()}s registrados.</td></tr>`;
         return;
       }
 
@@ -1508,12 +1979,19 @@
         const nextStatus = m.estatus === 'ACTIVO' ? 'INACTIVO' : 'ACTIVO';
         const btnLabel = m.estatus === 'ACTIVO' ? 'Desactivar' : 'Activar';
 
+        const territorioHtml = `
+          <div><strong>${escapeHTML(m.parroquia || '-')}</strong>${m.comunidad ? ` · ${escapeHTML(m.comunidad)}` : ''}</div>
+          <div>${m.calle ? `Calle: ${escapeHTML(m.calle)} · ` : ''}${m.ubch ? `UBCH: ${escapeHTML(m.ubch)}` : ''}</div>
+          ${m.consejoComunal ? `<div>C.C.: ${escapeHTML(m.consejoComunal)}</div>` : ''}
+        `;
+
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td>${escapeHTML(m.cedula)}</td>
           <td><strong>${escapeHTML(m.nombre)}</strong></td>
           <td>${escapeHTML(m.tipo)}</td>
           <td>${escapeHTML(m.cargo)}</td>
+          <td class="territory-cell">${territorioHtml}</td>
           <td>${escapeHTML(m.telefono)}</td>
           <td><span class="badge ${badgeClass}">${escapeHTML(m.estatus)}</span></td>
           <td><button type="button" class="action-toggle-btn" data-id="${escapeHTML(m.id)}" data-next="${nextStatus}">${btnLabel}</button></td>
@@ -1521,7 +1999,6 @@
         tbody.appendChild(tr);
       });
 
-      // Botón para cambiar entre Activo / Inactivo en Firebase
       tbody.querySelectorAll('.action-toggle-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
           const docId = btn.dataset.id;
@@ -1538,6 +2015,11 @@
       });
     }
 
+    function actualizarVista() {
+      actualizarContadores();
+      renderTable();
+    }
+
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -1547,7 +2029,7 @@
       });
     });
 
-    // Modal Nuevo Militante -> Validar y Guardar en Firestore
+    // ================= MODAL NUEVO MILITANTE (AUTOCOMPLETADO POR PARROQUIA Y COMUNIDAD) =================
     const modal = document.getElementById('militanteModal');
     const openModalBtn = document.getElementById('openModalBtn');
     const closeModalBtn = document.getElementById('closeModalBtn');
@@ -1555,7 +2037,94 @@
     const militanteForm = document.getElementById('militanteForm');
     const btnGuardarMilitante = document.getElementById('btnGuardarMilitante');
     const modalAlertBox = document.getElementById('modalAlertBox');
-    const modalUtmSummary = document.getElementById('modalUtmSummary');
+
+    const milParroquia = document.getElementById('milParroquia');
+    const milComunidad = document.getElementById('milComunidad');
+    const milUbchDisplay = document.getElementById('milUbchDisplay');
+    const milUbchCodigoHint = document.getElementById('milUbchCodigoHint');
+    const milConsejoComunal = document.getElementById('milConsejoComunal');
+    const milComunaHint = document.getElementById('milComunaHint');
+    const milCalle = document.getElementById('milCalle');
+
+    let selectedModalTerritorio = null;
+
+    function initModalParroquias() {
+      milParroquia.innerHTML = '<option value="">Seleccione parroquia...</option>';
+      PARROQUIAS_ANGOSTURA.forEach(p => {
+        const countCom = (COMUNIDADES_POR_PARROQUIA[p] || []).length;
+        const label = countCom > 0 ? `${p} (${countCom} comunidades)` : `${p} (pendiente cargar comunidades)`;
+        milParroquia.innerHTML += `<option value="${escapeHTML(p)}">${escapeHTML(label)}</option>`;
+      });
+    }
+    initModalParroquias();
+
+    function resetModalAutoFields() {
+      selectedModalTerritorio = null;
+      milUbchDisplay.value = '';
+      milUbchCodigoHint.textContent = '';
+      milConsejoComunal.value = '';
+      milComunaHint.textContent = '';
+      milCalle.innerHTML = '<option value="">Seleccione comunidad primero...</option>';
+    }
+
+    function loadModalComunidades(parroquia) {
+      milComunidad.innerHTML = '<option value="">Seleccione comunidad...</option>';
+      resetModalAutoFields();
+      if (!parroquia) return;
+
+      const lista = COMUNIDADES_POR_PARROQUIA[parroquia] || [];
+      if (lista.length === 0) {
+        milComunidad.innerHTML = '<option value="">Sin comunidades cargadas aún para esta parroquia</option>';
+        return;
+      }
+
+      lista.forEach(c => {
+        milComunidad.innerHTML += `<option value="${escapeHTML(c.cod)}">${escapeHTML(c.nom)} (${escapeHTML(c.cod)})</option>`;
+      });
+    }
+
+    function onModalComunidadChange() {
+      const parr = milParroquia.value;
+      const cod = milComunidad.value;
+      resetModalAutoFields();
+      if (!parr || !cod) return;
+
+      const com = (COMUNIDADES_POR_PARROQUIA[parr] || []).find(c => c.cod === cod);
+      if (!com) return;
+
+      const ubchInfo = findUbchForComunidad(parr, com.ubch, com.cod);
+      selectedModalTerritorio = {
+        parroquia: parr,
+        codigoComunidad: com.cod,
+        comunidad: com.nom,
+        codigoUbch: ubchInfo.codigo,
+        ubch: ubchInfo.nombre,
+        consejoComunal: com.cc || '',
+        comuna: com.comuna || ''
+      };
+
+      milUbchDisplay.value = ubchInfo.nombre;
+      milUbchCodigoHint.textContent = ubchInfo.codigo ? `Código UBCH: ${ubchInfo.codigo}` : '';
+
+      if (com.cc) {
+        milConsejoComunal.value = com.cc;
+        milComunaHint.textContent = com.comuna ? `Comuna: ${com.comuna}` : 'Consejo Comunal asignado';
+      } else {
+        milConsejoComunal.value = 'PENDIENTE POR ASIGNAR';
+        milComunaHint.textContent = 'Se asignará automáticamente al cargar Excel de Consejos Comunales';
+      }
+
+      milCalle.innerHTML = '<option value="">Seleccione calle...</option>';
+      com.calles.forEach(calle => {
+        milCalle.innerHTML += `<option value="${escapeHTML(calle)}">${escapeHTML(calle)}</option>`;
+      });
+    }
+
+    milParroquia.addEventListener('change', () => {
+      loadModalComunidades(milParroquia.value);
+    });
+
+    milComunidad.addEventListener('change', onModalComunidadChange);
 
     const closeModal = () => {
       modal.classList.remove('open');
@@ -1564,11 +2133,21 @@
 
     openModalBtn.addEventListener('click', () => {
       modalAlertBox.style.display = 'none';
-      const est = selEstado.value || 'BOLÍVAR';
-      const mun = selMunicipio.value || 'ANGOSTURA DEL ORINOCO';
-      const parr = selParroquia.value ? ` / ${selParroquia.value}` : '';
-      const ubch = selUbch.options[selUbch.selectedIndex]?.value ? ` | UBCH: ${selUbch.options[selUbch.selectedIndex].text}` : '';
-      modalUtmSummary.textContent = `Ubicación asignada: ${est} / ${mun}${parr}${ubch}`;
+      if (selParroquia.value) {
+        milParroquia.value = selParroquia.value;
+        loadModalComunidades(selParroquia.value);
+        if (selComunidad.value) {
+          milComunidad.value = selComunidad.value;
+          onModalComunidadChange();
+          if (selCalle.value) {
+            milCalle.value = selCalle.value;
+          }
+        }
+      } else {
+        milParroquia.value = '';
+        milComunidad.innerHTML = '<option value="">Seleccione parroquia primero...</option>';
+        resetModalAutoFields();
+      }
       modal.classList.add('open');
     });
 
@@ -1583,6 +2162,17 @@
     militanteForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       modalAlertBox.style.display = 'none';
+
+      if (!milParroquia.value || !selectedModalTerritorio) {
+        showModalError('Seleccione la Parroquia y la Comunidad para asignar la UBCH correspondiente.');
+        return;
+      }
+
+      const calleVal = milCalle.value;
+      if (milTipo.value === 'CBBI' && !calleVal) {
+        showModalError('Para estructuras CBBI debe seleccionar la calle de la comunidad.');
+        return;
+      }
 
       const cedula = document.getElementById('milCedula').value.trim().replace(/\D/g, '');
       const nombre = document.getElementById('milNombre').value.trim().toUpperCase();
@@ -1621,13 +2211,16 @@
         tipo,
         cargo,
         telefono,
-        estado: selEstado.value || 'BOLIVAR',
-        municipio: selMunicipio.value || 'ANGOSTURA DEL ORINOCO',
-        parroquia: selParroquia.value || '',
-        comuna: selComuna.value || '',
-        ubch: selUbch.value || '',
-        comunidad: selComunidad.value || '',
-        calle: selCalle.value || '',
+        estado: 'BOLIVAR',
+        municipio: 'ANGOSTURA DEL ORINOCO',
+        parroquia: selectedModalTerritorio.parroquia,
+        codigoComunidad: selectedModalTerritorio.codigoComunidad,
+        comunidad: selectedModalTerritorio.comunidad,
+        codigoUbch: selectedModalTerritorio.codigoUbch,
+        ubch: selectedModalTerritorio.ubch,
+        consejoComunal: selectedModalTerritorio.consejoComunal,
+        comuna: selectedModalTerritorio.comuna,
+        calle: calleVal || '',
         estatus: 'ACTIVO',
         creadoEn: serverTimestamp()
       };
@@ -1638,6 +2231,7 @@
       try {
         await addDoc(collection(db, 'militantes'), nuevoMilitante);
         militanteForm.reset();
+        resetModalAutoFields();
         closeModal();
       } catch (error) {
         console.error('Error al guardar en Firebase:', error);
